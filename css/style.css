@@ -3157,3 +3157,157 @@ html, body {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+
+/* =====================================
+   RESUMO VISUAL - EDUCA SP
+===================================== */
+
+.resumo-educa {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+}
+
+.resumo-educa-titulo {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.resumo-educa-titulo h2 {
+  margin-bottom: .5rem;
+}
+
+.resumo-educa-titulo p {
+  font-size: .9rem;
+  color: #888;
+}
+
+.resumo-educa-galeria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.resumo-educa-item {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #14243a;
+}
+
+.resumo-educa-item img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.resumo-educa-item span {
+  display: block;
+  padding: .75rem;
+  color: white;
+  text-align: center;
+  font-size: .8rem;
+}
+
+@media (max-width: 600px) {
+  .resumo-educa {
+    margin-bottom: 2.5rem;
+  }
+
+  .resumo-educa-galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .resumo-educa-item img {
+    height: 145px;
+  }
+
+  .resumo-educa-item span {
+    font-size: .7rem;
+    padding: .6rem .3rem;
+  }
+
+  .resumo-educa-titulo p {
+    font-size: .75rem;
+  }
+}
+
+
+/* =====================================
+   RESUMO VISUAL - INTERCÂMBIO E PÓS
+===================================== */
+
+.resumo-visual {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+}
+
+.resumo-visual-titulo {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.resumo-visual-titulo h2 {
+  margin-bottom: .5rem;
+}
+
+.resumo-visual-titulo p {
+  font-size: .9rem;
+  color: #888;
+}
+
+.resumo-visual-galeria {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.resumo-visual-item {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #14243a;
+}
+
+.resumo-visual-item img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.resumo-visual-item span {
+  display: block;
+  padding: .75rem;
+  color: white;
+  text-align: center;
+  font-size: .8rem;
+}
+
+@media (max-width: 600px) {
+
+  .resumo-visual {
+    margin-bottom: 2.5rem;
+  }
+
+  .resumo-visual-galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .resumo-visual-item img {
+    height: 145px;
+  }
+
+  .resumo-visual-item span {
+    font-size: .7rem;
+    padding: .6rem .3rem;
+  }
+
+  .resumo-visual-titulo p {
+    font-size: .75rem;
+  }
+}
+
