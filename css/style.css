@@ -958,8 +958,9 @@ background: #3b82f6;
   transform: scale(1.05);
 }
 
-img{
-  cursor: zoom-in;
+/* Cursor de zoom apenas nas imagens que podem ser ampliadas */
+.zoom-controls button {
+  cursor: pointer;
 }
 
 .highlight-item{
@@ -3782,4 +3783,32 @@ html, body {
   margin-top: 0;
 }
 
+}
+
+.momento-card {
+  position: relative;
+}
+
+.momento-card::after {
+  content: '↗';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 25, 50, 0.85);
+  color: var(--branco);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: var(--transicao);
+}
+
+.momento-card:hover::after {
+  opacity: 1;
+  transform: translateY(0);
 }
