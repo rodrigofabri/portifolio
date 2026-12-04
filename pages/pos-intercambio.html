@@ -30,13 +30,17 @@
 
       <a href="../index.html" class="logo">🏠︎<span></span></a>
 
-      <button
-        class="menu-toggle"
-        aria-label="Abrir menu"
-        onclick="document.querySelector('.nav-menu').classList.toggle('active')"
-      >
-        ☰
-      </button>
+      <button class="menu-toggle" aria-label="Abrir menu"
+  aria-expanded="false"
+  onclick="
+    const menu = document.querySelector('.nav-menu');
+    const aberto = menu.classList.toggle('active');
+    this.setAttribute('aria-expanded', aberto);
+    this.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    this.textContent = aberto ? '✕' : '☰';
+  ">
+  ☰
+</button>
 
       <ul class="nav-menu">
         <li><a href="../index.html">Início</a></li>
@@ -84,7 +88,7 @@
 
     <div class="resumo-visual-item">
       <img src="../images/pos/resumo1.jpg" alt="Entrevista no Celso Portiolli">
-      <span>Entrevista no Celso Portiolli</span>
+      <span>Entrevista com Celso Portiolli</span>
     </div>
 
     <div class="resumo-visual-item">
@@ -152,8 +156,8 @@
 
       <p>
         Hoje, tenho muito orgulho de representar a educação pública e mostrar que,
-        independentemente do lugar de onde você venha, dedicação, humildade e esforço
-        podem levar você muito longe.
+        independentemente do lugar de onde você venha, a dedicação, a humildade e o esforço
+        podem levar uma pessoa muito longe.
       </p>
 
     </div>
@@ -272,7 +276,7 @@
 
       </a>
 
-      <a href="https://youtube.com/@rodrigo_fabri05?si=dHrJyxLCa6wAyCfT?enablejsapi=1"
+      <a href="https://youtube.com/@rodrigo_fabri05"
         target="_blank"
         class="social-mini-card youtube-mini">
 
@@ -304,8 +308,8 @@
       </div>
 
       <p>
-        Um dos momentos mais marcantes da minha trajetória aconteceu quando comecei
-        a ser reconhecido pelo Governador do Estado de São Paulo,
+        Um dos momentos mais marcantes da minha trajetória aconteceu quando passei a
+        receber o reconhecimento do Governador do Estado de São Paulo,
         <strong>Tarcísio de Freitas</strong>.
       </p>
 
@@ -334,7 +338,7 @@
       </p>
 
       <p>
-        Logo depois, ele me chamou para subir ao palco junto com ele e me usou
+        Logo depois, ele me chamou para subir ao palco junto com ele e me apresentou
         como exemplo diante de toda a multidão presente no evento.
       </p>
 
@@ -471,7 +475,7 @@
         <ul> 
           <li>
             <a href="https://www.youtube.com/watch?v=V4kZfDZKatA&list=WL&index=5&t=100s?enablejsapi=1" target="_blank">
-              Entrevista no Youtube
+              Entrevista no YouTube
             </a>
           </li>
 
@@ -574,7 +578,7 @@
 
           <li>
             <a href="https://www.instagram.com/p/DJ2E7EJJq06/" target="_blank">
-              Ida para o São Paulo - vídeo feito por mim
+              Viagem para São Paulo — vídeo produzido por mim
             </a>
           </li>
 
@@ -674,7 +678,7 @@
 
         <ul>
           <li>
-            <a href="https://www.youtube.com/watch?v=i02-hMvmkRk&t=3631s?enablejsapi=1" target="_blank">
+            <a href="https://www.youtube.com/watch?v=SwAyB3Q0OGE?enablejsapi=1" target="_blank">
               Podcast Conexão Regente com Rodrigo e Léo
             </a>
           </li>
@@ -812,7 +816,7 @@
       </p>
 
       <p>
-        Hoje participo ativamente de ações de acolhimento,
+        Participei ativamente de ações de acolhimento,
         palestras e apoio aos novos intercambistas.
       </p>
 
@@ -830,8 +834,8 @@
       </p>
 
       <p>
-        Essa experiência ampliou completamente a visão que tenho sobre mim mesmo.
-        Passei a enxergar que sou muito maior do que imaginava.
+        Essa experiência ampliou minha visão sobre minhas próprias capacidades 
+        e me mostrou que eu poderia chegar muito mais longe do que imaginava.
       </p>
 
       <div class="social-links">
@@ -877,8 +881,8 @@
       </p>
 
       <p>
-        Durante a cerimônia, tive a oportunidade de apresentar uma música que fiz, 
-        junto com minha mãe, relacionado ao programa, para o Secretário da Educação Renato Feder,
+        Durante a cerimônia, tive a oportunidade de apresentar uma música que compus 
+        junto com minha mãe, inspirada no programa, para apresentar ao secretário da Educação Renato Feder,
         que se emocionou e pediu a gravação para mostrar aos filhos.
       </p>
 
