@@ -1525,7 +1525,7 @@ html, body {
   }
 
   .pagina-pos .page-hero p {
-    font-size: 0.85rem;
+    font-size: 0.73rem;
     line-height: 1.6;
   }
 
@@ -1695,7 +1695,7 @@ html, body {
   }
 
   .pagina-intercambio .page-hero p {
-    font-size: 0.85rem;
+    font-size: 0.73rem;
     line-height: 1.6;
   }
 
@@ -1836,7 +1836,7 @@ html, body {
   }
 
   .pagina-apoio .page-hero p {
-    font-size: 0.85rem;
+    font-size: 0.73rem;
     line-height: 1.6;
   }
 
@@ -1969,7 +1969,7 @@ html, body {
   }
 
   .pagina-medalhas .page-hero p {
-    font-size: 0.85rem;
+    font-size: 0.73rem;
     line-height: 1.6;
   }
 
@@ -2395,7 +2395,7 @@ html, body {
   }
 
   .pagina-catolico .page-hero p {
-    font-size: 0.82rem;
+    font-size: 0.73rem;
     line-height: 1.5;
   }
 
@@ -2529,7 +2529,7 @@ html, body {
   }
 
   .pagina-rotorua .page-hero p {
-    font-size: 0.82rem;
+    font-size: 0.73rem;
     line-height: 1.5;
   }
 
@@ -3232,7 +3232,18 @@ html, body {
   .resumo-educa-titulo p {
     font-size: .75rem;
   }
+    
+  .resumo-educa-titulo h2 {
+  font-size: 1rem;
+  line-height: 1.4;
+  }
+  .pagina-educa .resumo-educa-titulo h2 {
+  font-size: .96rem !important;
+  line-height: 1.4 !important;
 }
+}
+
+
 
 
 /* =====================================
@@ -3307,9 +3318,15 @@ html, body {
   }
 
   .resumo-visual-titulo p {
-    font-size: .75rem;
+    font-size: .72rem;
   }
 }
+
+  .resumo-visual-titulo h2 {
+    font-size: .96rem;
+    line-height: 1.4;
+    margin-bottom: .5rem;
+  }
 
 /* =====================================
    GALERIA - EDUCA SP
@@ -3359,4 +3376,228 @@ html, body {
     padding: .6rem .3rem;
     font-size: .7rem;
   }
+}
+
+
+/* =====================================
+   RESPONSIVIDADE - EDUCA SP
+===================================== */
+@media (max-width: 600px) {
+
+  /* Cabeçalho */
+  .pagina-educa .page-hero {
+    padding: 7rem 1.1rem 2rem;
+    background-size: auto 150%;
+    background-position: center;
+  }
+
+  .pagina-educa .page-hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .pagina-educa .page-hero p,
+  .pagina-educa .content-block p {
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  /* Conteúdo */
+  .pagina-educa main.section {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .pagina-educa .content-block {
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+    border-radius: 13px;
+  }
+
+  .pagina-educa .content-block h2 {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 0.7rem;
+  }
+
+  /* Resumo visual */
+  .pagina-educa .resumo-educa {
+    margin-bottom: 2.5rem;
+  }
+
+  .pagina-educa .resumo-educa-titulo {
+    margin-bottom: 1rem;
+  }
+
+  .pagina-educa .resumo-educa-titulo h2 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .pagina-educa .resumo-educa-titulo p {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .pagina-educa .resumo-educa-galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .pagina-educa .resumo-educa-item {
+    min-width: 0;
+  }
+
+  .pagina-educa .resumo-educa-item img {
+    height: 145px;
+  }
+
+  .pagina-educa .resumo-educa-item span {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    padding: 0.6rem 0.3rem;
+  }
+
+  /* Galeria final */
+  .pagina-educa .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .pagina-educa .gallery-card {
+    min-width: 0;
+  }
+
+  .pagina-educa .gallery-card img {
+    height: 145px;
+  }
+
+  .pagina-educa .gallery-card .caption {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    padding: 0.6rem 0.3rem;
+  }
+
+  /* Espaçamento dos textos */
+  .pagina-educa .content-block > p {
+    margin-bottom: 0.7rem;
+  }
+
+  /* Botão voltar */
+ .pagina-educa .btn-back {
+  display: flex;
+  width: fit-content;
+  margin: 1.5rem auto;
+  font-size: 0.85rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--azul-medio);
+  color: var(--branco) !important;
+  text-decoration: none;
+}
+}
+
+
+/* =====================================
+   VÍDEO VERTICAL - EDUCA SP
+===================================== */
+.pagina-educa .video-float.video-vertical {
+  float: none;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 1rem auto 1.5rem;
+}
+
+.pagina-educa .video-float.video-vertical iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.pagina-educa .video-clear {
+  clear: both;
+}
+
+
+/* =====================================
+   VÍDEOS DO DISCURSO - EDUCA SP
+===================================== */
+
+.pagina-educa .discurso-videos {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem auto;
+}
+
+.pagina-educa .discurso-video-item {
+  min-width: 0;
+  text-align: center;
+}
+
+.pagina-educa .discurso-video-item h3 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.pagina-educa .discurso-video-item .video-float {
+  float: none;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.pagina-educa .discurso-video-item .video-vertical {
+  max-width: 250px;
+  aspect-ratio: 9 / 16;
+}
+
+.pagina-educa .discurso-video-item .video-horizontal {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.pagina-educa .discurso-video-item iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+
+  .pagina-educa .discurso-videos {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    margin: 1.5rem auto;
+  }
+
+  .pagina-educa .discurso-video-item h3 {
+    font-size: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .pagina-educa .discurso-video-item .video-vertical {
+    max-width: 170px;
+  }
+
+  .pagina-educa .discurso-video-item .video-horizontal {
+    width: 100%;
+  }
+}
+
+/* CORREÇÃO - BOTÃO VOLTAR EDUCA SP */
+.pagina-educa .links-area .btn-back,
+.pagina-educa .links-area .btn-back:visited {
+  background: var(--azul-medio);
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.pagina-educa .links-area .btn-back:hover {
+  background: var(--azul-claro);
+  color: var(--branco);
+  text-decoration: none;
 }
