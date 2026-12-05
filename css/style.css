@@ -312,9 +312,8 @@ body {
    ============================================ */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .card {
@@ -3268,14 +3267,18 @@ html, body {
 }
 
 /* =====================================
-   CARDS EXPLORE MINHA JORNADA - DESKTOP
+   CARDS EXPLORE MINHA JORNADA
 ===================================== */
+
+/* DESKTOP: 5 COLUNAS */
 @media (min-width: 601px) {
   #explorar .cards-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.2rem;
   }
 }
 
+/* CELULAR: 3 COLUNAS */
 @media (max-width: 600px) {
   #explorar .cards-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3292,6 +3295,7 @@ html, body {
 
   #explorar .card p {
     font-size: 0.58rem;
+    line-height: 1.45;
   }
 
   #explorar .card-icon {
