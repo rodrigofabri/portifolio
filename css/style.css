@@ -3942,3 +3942,8 @@ html, body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* GALERIA COM 5 FOTOS EM UMA LINHA */
+.gallery.gallery-cinco {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
