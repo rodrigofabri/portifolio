@@ -897,6 +897,8 @@ body {
   user-select: none;
   -webkit-user-drag: none;
 
+  touch-action: none;
+
   transition: none;
 
   transform: translate(-50%, -50%);
@@ -3993,5 +3995,11 @@ html, body {
 
   .gallery.gallery-cinco .gallery-card:last-child:nth-child(3n + 2) {
     grid-column: 4 / span 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .modal-image {
+    touch-action: none;
   }
 }
