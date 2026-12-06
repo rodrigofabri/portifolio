@@ -1219,7 +1219,7 @@ background: #3b82f6;
 /* LINHA COM 3 VÍDEOS VERTICAIS */
 .video-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   width: 320%;
   margin: 30px 0;
@@ -3232,17 +3232,33 @@ html, body {
     height: 100% !important;
   }
 
-    /* TRÊS VÍDEOS VERTICAIS */
-  body.pagina-maori .video-row {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    gap: 5px !important;
-    margin: 0.8rem 0 0 !important;
-    padding: 0 !important;
-    grid-column: 1 / -1 !important;
-  }
+/* QUATRO VÍDEOS VERTICAIS */
+body.pagina-maori .video-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0.8rem 0 0 !important;
+  padding: 0 !important;
+  grid-column: 1 / -1 !important;
+}
+
+body.pagina-maori .video-row .video-item {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+body.pagina-maori .video-row .youtube-video.vertical {
+  width: 100% !important;
+  aspect-ratio: 9 / 16;
+}
+
+body.pagina-maori .video-row iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+}
 
   body.pagina-maori .video-item {
     flex: 1 1 0 !important;
@@ -4099,3 +4115,4 @@ html, body {
   }
 
 }
+
