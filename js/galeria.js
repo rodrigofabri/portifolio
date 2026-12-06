@@ -10,13 +10,29 @@ if (modal && modalImg && zoomInBtn && zoomOutBtn) {
 
   let scale = 1;
   let isDragging = false;
+  let isPinching = false;
+
   let startX, startY;
   let translateX = 0;
   let translateY = 0;
 
+  let initialDistance = 0;
+  let initialScale = 1;
+
   function updateTransform() {
     modalImg.style.transform =
       `translate(calc(-50% + ${translateX}px), calc(-50% + ${translateY}px)) scale(${scale})`;
+  }
+
+  function getDistance(touch1, touch2) {
+    const dx = touch2.clientX - touch1.clientX;
+    const dy = touch2.clientY - touch1.clientY;
+
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function limitScale(value) {
+    return Math.min(4, Math.max(0.4, value));
   }
 
   // ABRIR IMAGENS
@@ -29,6 +45,9 @@ if (modal && modalImg && zoomInBtn && zoomOutBtn) {
       scale = 1;
       translateX = 0;
       translateY = 0;
+
+      isDragging = false;
+      isPinching = false;
 
       updateTransform();
     });
@@ -50,16 +69,14 @@ if (modal && modalImg && zoomInBtn && zoomOutBtn) {
 
   // ZOOM +
   zoomInBtn.onclick = () => {
-    scale += 0.2;
+    scale = limitScale(scale + 0.2);
     updateTransform();
   };
 
   // ZOOM -
   zoomOutBtn.onclick = () => {
-    if (scale > 0.4) {
-      scale -= 0.2;
-      updateTransform();
-    }
+    scale = limitScale(scale - 0.2);
+    updateTransform();
   };
 
   // ZOOM PELO SCROLL
@@ -72,9 +89,9 @@ if (modal && modalImg && zoomInBtn && zoomOutBtn) {
       scale -= 0.1;
     }
 
-    if (scale < 0.4) scale = 0.4;
-
+    scale = limitScale(scale);
     updateTransform();
+
   }, { passive: false });
 
   // NOTEBOOK - ARRASTAR COM MOUSE
@@ -103,33 +120,96 @@ if (modal && modalImg && zoomInBtn && zoomOutBtn) {
     modalImg.style.cursor = "grab";
   });
 
-  // CELULAR - ARRASTAR COM O DEDO
+  // CELULAR - TOQUE, ARRASTE E PINÇA
   modalImg.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1) return;
 
-    isDragging = true;
+    // DOIS DEDOS - INICIAR PINÇA
+    if (e.touches.length === 2) {
 
-    startX = e.touches[0].clientX - translateX;
-    startY = e.touches[0].clientY - translateY;
-  }, { passive: true });
+      isDragging = false;
+      isPinching = true;
 
-  modalImg.addEventListener("touchmove", (e) => {
-    if (!isDragging || e.touches.length !== 1) return;
+      initialDistance = getDistance(
+        e.touches[0],
+        e.touches[1]
+      );
 
-    e.preventDefault();
+      initialScale = scale;
 
-    translateX = e.touches[0].clientX - startX;
-    translateY = e.touches[0].clientY - startY;
+      return;
+    }
 
-    updateTransform();
+    // UM DEDO - INICIAR ARRASTE
+    if (e.touches.length === 1 && !isPinching) {
+
+      isDragging = true;
+
+      startX = e.touches[0].clientX - translateX;
+      startY = e.touches[0].clientY - translateY;
+    }
+
   }, { passive: false });
 
-  modalImg.addEventListener("touchend", () => {
-    isDragging = false;
+
+  modalImg.addEventListener("touchmove", (e) => {
+
+    // PINÇA COM DOIS DEDOS
+    if (e.touches.length === 2 && isPinching) {
+
+      e.preventDefault();
+
+      const currentDistance = getDistance(
+        e.touches[0],
+        e.touches[1]
+      );
+
+      scale = limitScale(
+        initialScale * (currentDistance / initialDistance)
+      );
+
+      updateTransform();
+
+      return;
+    }
+
+    // ARRASTE COM UM DEDO
+    if (e.touches.length === 1 && isDragging && !isPinching) {
+
+      e.preventDefault();
+
+      translateX = e.touches[0].clientX - startX;
+      translateY = e.touches[0].clientY - startY;
+
+      updateTransform();
+    }
+
+  }, { passive: false });
+
+
+  modalImg.addEventListener("touchend", (e) => {
+
+    // TERMINOU A PINÇA
+    if (e.touches.length < 2) {
+      isPinching = false;
+    }
+
+    // SE SOBROU UM DEDO, CONTINUA PERMITINDO ARRASTAR
+    if (e.touches.length === 1) {
+
+      isDragging = true;
+
+      startX = e.touches[0].clientX - translateX;
+      startY = e.touches[0].clientY - translateY;
+
+    } else {
+      isDragging = false;
+    }
+
   });
 
   modalImg.addEventListener("touchcancel", () => {
     isDragging = false;
+    isPinching = false;
   });
 
 }
