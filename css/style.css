@@ -4140,15 +4140,12 @@ body.pagina-maori .video-row iframe {
 }
 
 .resumo-monitor-galeria {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
 }
 
 .resumo-monitor-item {
-  flex: 0 1 calc(25% - 1rem);
-  min-width: 0;
   overflow: hidden;
   border-radius: 12px;
   background: #14243a;
@@ -4171,16 +4168,35 @@ body.pagina-maori .video-row iframe {
 }
 
 @media (max-width: 600px) {
+
   .resumo-monitor {
     margin-bottom: 2.5rem;
   }
 
   .resumo-monitor-galeria {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: .65rem;
   }
 
+  .resumo-monitor-item {
+    grid-column: span 2;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #14243a;
+  }
+
+  /* Centraliza as duas últimas fotos */
+  .resumo-monitor-item:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .resumo-monitor-item:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
   .resumo-monitor-item img {
-    flex: 0 1 calc(50% - .65rem);
+    height: 145px;
   }
 
   .resumo-monitor-item span {
@@ -4191,13 +4207,10 @@ body.pagina-maori .video-row iframe {
   .resumo-monitor-titulo p {
     font-size: .75rem;
   }
-    
+
   .resumo-monitor-titulo h2 {
-  font-size: 1rem;
-  line-height: 1.4;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: .5rem;
   }
-  .pagina-monitor .monitor-educa-titulo h2 {
-  font-size: .96rem !important;
-  line-height: 1.4 !important;
-}
 }
